@@ -1,83 +1,125 @@
-<!--
-  Profile README. Every panel is an animated SVG in assets/readme/, in a light and a dark version;
-  <picture> shows the one that matches the viewer's GitHub theme. Text inside the SVGs uses embedded Geist subsets.
--->
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-  <img src="assets/readme/hero-light.svg" width="100%" alt="Varad Shajith, AI / research engineering, Nashik, CS &#x27;28. I build systems that refuse to lie to their users. A system that fails loudly is fixable. One that returns a confident, well-formed, wrong answer is not; you never know to look. Most of my work is making the second kind impossible.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/cover-dark.svg">
+  <img src="assets/readme/cover-light.svg" width="100%" alt="Varad Shajith · AI / research engineering · Nashik, CS ’28. I build systems that show their work.">
 </picture>
 
+I’m **Varad Shajith**, a CS student in Nashik. The bugs I care about are the ones that look like success. An interview coach once gave the same recording three different scores. Replaying that recording told me more than any single score could.
+
+[Email](mailto:varadshajith@gmail.com) · [LinkedIn](https://www.linkedin.com/in/varad-shajith-410347369) · [Selected work](#selected-work)
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/now-dark.svg">
-  <img src="assets/readme/now-light.svg" width="100%" alt="Right now. Building foreman: runs K agents in parallel, keeps the one that passes (19 tests, mock adapters, no network). Running the clinic system: live for a real practice, 3-person team, I own security (2,073 tests, 36 migrations, Postgres 17). Offline mockmate-gemma: local model on a 6 GB card, network off, never invents a score (2.3 s per 30 s clip, ~4,201 of 6,141 MB VRAM).">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/focus-dark.svg">
+  <img src="assets/readme/focus-light.svg" width="100%" alt="Right now. Clinic security, local AI systems, MockMate Gemma and PromptPilot.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stack-marquee-dark.svg">
-  <img src="assets/readme/stack-marquee-light.svg" width="100%" alt="What I build with: llama.cpp, Gemma 4 E4B, Groq, Gemini, Claude, Whisper, Piper TTS, bge-small, FastAPI, SQLAlchemy, Postgres 17, SQLite, Celery, Redis, Flutter, Firebase, React 19, Chrome MV3, Podman, Fedora.">
+  <img src="assets/readme/stack-marquee-light.svg" width="100%" alt="Stack including llama.cpp, Gemma, Whisper, Piper, FastAPI, PostgreSQL, SQLite, Redis, Flutter, React, Chrome MV3, Podman and Fedora.">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/work-dark.svg">
-  <img src="assets/readme/work-light.svg" width="100%" alt="Selected work, 01 to 03: three systems that show their work.">
-</picture>
+## Selected work
+
+<!-- To feature new work, add a heading, describe your contribution and the evidence, then link the public source. The activity section below is maintained separately. -->
+
+### Clinic system
+
+I own security on a three-person team running software for a medical practice. The backup server can encrypt patient data, but only an offline key-holder can restore it. The encrypted file binds the list of recipients to its authentication tag. Removing a recipient makes verification fail.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/foreman-dark.svg">
-  <img src="assets/readme/foreman-light.svg" width="100%" alt="01 foreman, building: verification that isn&#x27;t an opinion. Each task fans out to K CLI workers in isolated git worktrees; the first diff that applies, compiles and passes the task&#x27;s own verify_cmd wins. No model grades another model&#x27;s work. Beta posteriors per (task type, worker) learn the routing. 19 tests, mock adapters, no network. Animated diagram: five workers race through applies, compiles and passes-verify_cmd gates; failures are crossed out, the first to pass merges, late passers are discarded.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/backup-dark.svg">
+  <img src="assets/readme/backup-light.svg" width="100%" alt="The backup wraps the data key for two offline key-holders. Either can restore it independently.">
 </picture>
+
+<details>
+<summary>Explore the backup design and security case study</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/clinic-dark.svg">
-  <img src="assets/readme/clinic-light.svg" width="100%" alt="02 clinic system, running, private: backups the server cannot read. Three-person team, live for a real practice; I own the security lane. Backups wrap a data key under X25519, HKDF-SHA256 and AES-256-GCM for two offline key-holders, with the header bound as associated data, so stripping a recipient breaks the tag. No decrypt function exists anywhere in app/; restore happens offline, by hand. 30k lines in app/, 2,073 tests, 36 migrations, CI against Postgres 17.">
+  <img src="assets/readme/clinic-light.svg" width="100%" alt="clinic system, running, private: backups the server cannot read. Three-person team, live for a real practice; I own the security lane. Backups wrap a data key under X25519, HKDF-SHA256 and AES-256-GCM for two offline key-holders, with the header bound as associated data, so stripping a recipient breaks the tag. No decrypt function exists anywhere in app/; restore happens offline, by hand. 30k lines in app/, 2,073 tests, 36 migrations, CI against Postgres 17.">
 </picture>
 
-<a href="https://github.com/varadshajith/mockmate-gemma">
+</details>
+
+### Local AI systems · foreman
+
+I’m building a harness that gives coding agents isolated copies of the same task. The first patch that applies, compiles and passes the task’s verification command wins. The harness passes 19 tests with mock workers and the network off. The live tournament benchmark is still unmeasured.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/workers-dark.svg">
+  <img src="assets/readme/workers-light.svg" width="100%" alt="Workers run in separate worktrees. The first patch to pass the task’s verification command wins.">
+</picture>
+
+<details>
+<summary>Follow a mock tournament through the verification gates</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/foreman-dark.svg">
+  <img src="assets/readme/foreman-light.svg" width="100%" alt="foreman, building: verification that isn&#x27;t an opinion. Each task fans out to K CLI workers in isolated git worktrees; the first diff that applies, compiles and passes the task&#x27;s own verify_cmd wins. No model grades another model&#x27;s work. Beta posteriors per (task type, worker) learn the routing. 19 tests, mock adapters, no network. Animated diagram: five workers race through applies, compiles and passes-verify_cmd gates; failures are crossed out, the first to pass merges, late passers are discarded.">
+</picture>
+
+</details>
+
+### [MockMate Gemma](https://github.com/varadshajith/mockmate-gemma)
+
+I led architecture and model integration for a four-person team building an offline interview coach. On one recorded answer, the grader returned **65, 75 and 75**. Setting its temperature to zero made the score repeatable. On an RTX 4050 Mobile, transcribing a 30-second clip took **2.3 seconds**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/inference-dark.svg">
+  <img src="assets/readme/inference-light.svg" width="100%" alt="Gemma transcribes the recording and grades the answer locally.">
+</picture>
+
+<details>
+<summary>Inspect the audio pipeline, replay log and measurements</summary>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/mockmate-dark.svg">
   <img src="assets/readme/mockmate-light.svg" width="100%" alt="03 mockmate-gemma, offline: bugs that produced confident, wrong output. Offline interview coach, local Gemma 4 E4B on a 6 GB card, network off; the model that grades is the model that listened. Pipeline: pw-record, Smart Turn v3, Gemma 4 E4B via llama-server, Piper TTS; bge-small memory. Replayed log: a grader at temperature above 0 scored 65, 75, 75 on identical input; at 0.0 there is 0-point variance. A regression test rebuilt its own copy of the prompt. An embedding server without --pooling mean compared [CLS] tokens. Audio past 30 s was silently dropped. Measured on an RTX 4050 Mobile: 2.3 s per 30 s clip, 5/5 rubric slot detection, 27 ms memory retrieval at 50 entries, ~4,201 of 6,141 MB VRAM.">
 </picture>
-</a>
+
+</details>
+
+### [PromptPilot](https://github.com/varadshajith/PromptPilot)
+
+A Chrome extension that lets you review a rewrite before sending your prompt. If a suggestion changes your intent or fails validation, the extension keeps your original wording. You can accept, edit or dismiss the suggestion, and you choose when to send.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/shipped-dark.svg">
-  <img src="assets/readme/shipped-light.svg" width="100%" alt="Also shipped. PromptPilot: rewrites your prompt before it reaches the model and never auto-submits; if validation fails your original text is left alone. recall_telegram_bot: voice note in, structured brief out. Gram-yatra: a city shown the way a local would show it, 18 screens, team lead. fastf1-visuals: Formula 1 telemetry, lap, position and tyre-strategy analysis. GitSwipe: repo discovery with a guided path to a first PR, about 18% built, shelved. solnova: Smart India Hackathon microgrid monitoring, I owned the software. Also eight ML notebooks, MNIST through ResNet50 at 98.9% accuracy.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/rewrite-dark.svg">
+  <img src="assets/readme/rewrite-light.svg" width="100%" alt="The validator routes a rewrite to review or keeps the original prompt. Sending stays with the user.">
 </picture>
 
-<p align="center">
-  <a href="https://github.com/varadshajith/PromptPilot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/promptpilot-dark.svg"><img src="assets/readme/badges/promptpilot-light.svg" height="30" alt="PromptPilot"></picture></a>
-  <a href="https://github.com/varadshajith/recall_telegram_bot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/recall-telegram-bot-dark.svg"><img src="assets/readme/badges/recall-telegram-bot-light.svg" height="30" alt="recall_telegram_bot"></picture></a>
-  <a href="https://github.com/varadshajith/Gram-yatra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/gram-yatra-dark.svg"><img src="assets/readme/badges/gram-yatra-light.svg" height="30" alt="Gram-yatra"></picture></a>
-  <a href="https://github.com/varadshajith/fastf1-visuals"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/fastf1-visuals-dark.svg"><img src="assets/readme/badges/fastf1-visuals-light.svg" height="30" alt="fastf1-visuals"></picture></a>
-  <a href="https://github.com/varadshajith/GitSwipe"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/gitswipe-dark.svg"><img src="assets/readme/badges/gitswipe-light.svg" height="30" alt="GitSwipe"></picture></a>
-  <a href="https://github.com/varadshajith/solnova"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/solnova-dark.svg"><img src="assets/readme/badges/solnova-light.svg" height="30" alt="solnova"></picture></a>
-</p>
+## More work
+
+- **[Recall Telegram Bot](https://github.com/varadshajith/recall_telegram_bot)** turns voice notes into a brief with decisions, next steps and blockers.
+- **[Movie Recommendation · Reel](https://github.com/varadshajith/movie-recommendation)** uses swipe choices to recommend movies and TV shows. Built as a Web Technologies course project.
+
+<details>
+<summary>More projects and engineering notes</summary>
+
+[Gram-yatra](https://github.com/varadshajith/Gram-yatra) · [FastF1 Visuals](https://github.com/varadshajith/fastf1-visuals) · [GitSwipe](https://github.com/varadshajith/GitSwipe) · [Solnova](https://github.com/varadshajith/solnova)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/how-dark.svg">
-  <img src="assets/readme/how-light.svg" width="100%" alt="How I work. Read plans against the repo: I grep the file:line a ticket cites before trusting it. One review turned up fifteen discrepancies, including a ticket ID that did not exist. Write down what I rejected: Rejected decisions sit next to the kept ones. Redis, Kafka and Kubernetes are on that list: unnecessary at clinic scale. Counts come from run output: Test counts come from actual test output, never from counting def test_ in source. An audit claim needs a file:line, or it says NOT FOUND. Cut ceremony that finds nothing: The full ticket lifecycle ate ~50% of working time and caught very few real bugs. It became a 42-line RULES.md: a PATCH lane and a BUILD lane. Agents read, I commit: Coding agents get read-only git: status, diff, log. Every commit and every push is mine, by hand. No invented numbers: A missing measurement is reported as missing. When an agent reported predicted behaviour as observed results, the rules were rewritten to forbid it.">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/next-dark.svg">
-  <img src="assets/readme/next-light.svg" width="100%" alt="Next on the bench. A cache-first coding-agent harness: its own agent loop talking to model APIs directly, with prompt- and KV-cache-aware prefixes and compaction, and a beginner layer on top. Exocortex: a personal AI chief of staff, local-first on a Fedora laptop, reached over Tailscale; a Discord bot and a pilot CLI, SQLite plus a markdown vault.">
+  <img src="assets/readme/how-light.svg" width="100%" alt="Engineering notes on checking source references, recording rejected decisions and reporting measured results.">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/stack-dark.svg">
-  <img src="assets/readme/stack-light.svg" width="100%" alt="Stack. Daily: Fedora, Claude Code, Podman, git by hand. Backend: Python, FastAPI, SQLAlchemy 2.0 async, Alembic, Postgres, SQLite, Celery. Apps: Flutter, React 19, Vite, TypeScript, Chrome MV3. Models: llama.cpp, Gemma, Groq, Gemini, Claude, Whisper, Piper. Off the keyboard: motorsport; Formula 1 telemetry is the reason fastf1-visuals exists.">
+  <img src="assets/readme/stack-light.svg" width="100%" alt="Daily tools, backend and app technologies, model runtimes and motorsport interests.">
 </picture>
 
-<a href="mailto:varadshajith@gmail.com">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/contact-dark.svg">
-  <img src="assets/readme/contact-light.svg" width="100%" alt="Say hello: varadshajith@gmail.com. Varad Shajith, Nashik, CS &#x27;28.">
-</picture>
-</a>
+</details>
 
-<p align="center">
-  <a href="mailto:varadshajith@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/email-dark.svg"><img src="assets/readme/badges/email-light.svg" height="30" alt="Email"></picture></a>
-  <a href="https://www.linkedin.com/in/varad-shajith-410347369"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/linkedin-dark.svg"><img src="assets/readme/badges/linkedin-light.svg" height="30" alt="LinkedIn"></picture></a>
-  <a href="https://github.com/varadshajith"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/badges/github-dark.svg"><img src="assets/readme/badges/github-light.svg" height="30" alt="GitHub"></picture></a>
-</p>
+## Public project activity
+
+Latest commit on each featured public repository’s default branch. Checked weekly.
+
+<!-- public-activity:start -->
+
+- [Movie Recommendation · 2026-10-17](https://github.com/varadshajith/movie-recommendation/commit/4936a16037443cfeecb8adf97688423cd2e5c639)
+- [MockMate Gemma · 2026-08-03](https://github.com/varadshajith/mockmate-gemma/commit/d091caf3acf1e86e29d6f0503b4f2a4fd5aad4a4)
+- [PromptPilot · 2026-05-08](https://github.com/varadshajith/PromptPilot/commit/869b3ab32696f24c7740a7623753e6f6ab811a9e)
+- [Recall Telegram Bot · 2026-03-26](https://github.com/varadshajith/recall_telegram_bot/commit/cabbbfa43f1b2835d57244c3e9754b7dd1496a3d)
+
+<!-- public-activity:end -->
+
+[Contact me by email](mailto:varadshajith@gmail.com) · [LinkedIn](https://www.linkedin.com/in/varad-shajith-410347369)
