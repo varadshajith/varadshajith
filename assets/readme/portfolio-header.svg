@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="210" viewBox="0 0 960 210" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence to output</title>
+  <desc id="desc">A dark navy verification diagram with three connected nodes: Evidence, Test, and Output.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#111d35"/>
+      <stop offset="1" stop-color="#101425"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#34415e" stroke-opacity=".36"/>
+    </pattern>
+    <clipPath id="bounds"><rect x="2" y="2" width="956" height="206" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="960" height="210" fill="url(#panel)"/>
+    <rect width="960" height="210" fill="url(#grid)"/>
+    <path d="M0 161H72L93 140H146M806 76h54l22-22h78" fill="none" stroke="#526b91" stroke-width="2"/>
+    <path d="M350 105h89m81 0h89" fill="none" stroke="#8eaeec" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="m432 100 6 5-6 5m170-10 6 5-6 5" fill="none" stroke="#8eaeec" stroke-width="2"/>
+    <g stroke-width="1.5">
+      <rect x="190" y="71" width="158" height="68" rx="14" fill="#1b2c49" stroke="#81a9ff"/>
+      <rect x="441" y="71" width="77" height="68" rx="14" fill="#32264c" stroke="#c5a6ff"/>
+      <rect x="612" y="71" width="158" height="68" rx="14" fill="#153832" stroke="#7ae3c2"/>
+    </g>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="1.6">
+      <text x="269" y="111" fill="#e2ecff">EVIDENCE</text>
+      <text x="479" y="111" fill="#f2e7ff">TEST</text>
+      <text x="691" y="111" fill="#d2fff0">OUTPUT</text>
+    </g>
+    <g fill="#8096ba">
+      <circle cx="93" cy="140" r="3"/><circle cx="860" cy="76" r="3"/>
+      <circle cx="32" cy="30" r="3"/><circle cx="46" cy="30" r="3"/><circle cx="60" cy="30" r="3"/>
+    </g>
+  </g>
+  <rect x="2" y="2" width="956" height="206" rx="22" fill="none" stroke="#53678e" stroke-width="2"/>
+</svg>
