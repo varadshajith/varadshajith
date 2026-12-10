@@ -1,7 +1,12 @@
 name: Refresh public project activity
 on:
   schedule:
-    - cron: '17 7 * * 1'
+    - cron: '17 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/refresh_activity.py'
+      - '.github/workflows/public-activity.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +23,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/refresh_activity.py
+      - name: Read public commits and releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh_activity.py
       - name: Save changed activity
         run: |
           if ! git diff --quiet -- README.md; then
